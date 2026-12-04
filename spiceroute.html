@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpiceRoute Kitchen — Cafe & Cloud Kitchen Demo | CHAUHAN.DEV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <!-- Showcase Banner -->
+  <div class="bg-orange-500/10 border-b border-orange-500/20 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+    <a href="index.html" class="text-orange-400 font-semibold hover:underline">← Back to CHAUHAN.DEV</a>
+    <span class="text-zinc-400">Live Demo: <strong class="text-white">SpiceRoute Cloud Kitchen & Direct Ordering</strong></span>
+    <a href="index.html#contact" class="bg-orange-500 text-zinc-950 font-semibold px-3 py-1 rounded-md">Build Restaurant Site</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-20 bg-zinc-950/90 backdrop-blur border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="font-extrabold text-lg tracking-tight">SPICE<span class="text-orange-500">ROUTE</span> 🌶️</div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-xs text-emerald-400">● Open Now • 30 Min Delivery</span>
+        <div class="bg-orange-500 text-zinc-950 font-extrabold text-xs px-4 py-2 rounded-full">
+          Plate: <span id="plateCount">0</span> Items • ₹<span id="plateTotal">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-10 space-y-10">
+    <!-- Hero -->
+    <div class="rounded-3xl bg-gradient-to-r from-orange-500/15 via-zinc-900 to-red-500/10 border border-white/10 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-lg">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Zero Commission Direct Ordering</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">Wood-Fired Bowls, Artisanal Burgers & Chai.</h1>
+        <p class="text-xs text-zinc-400 leading-relaxed">Order directly from our kitchen—save 25% compared to aggregator apps with instant WhatsApp order tracking.</p>
+      </div>
+      <button onclick="placeFoodOrder()" class="bg-orange-500 hover:bg-orange-400 text-zinc-950 font-extrabold text-xs px-6 py-3.5 rounded-xl transition shrink-0">
+        Confirm Plate Order →
+      </button>
+    </div>
+
+    <div id="orderAlert" class="hidden bg-emerald-500/15 border border-emerald-500/30 rounded-2xl p-4 text-xs text-emerald-300"></div>
+
+    <!-- Category Tabs -->
+    <div class="flex gap-2">
+      <button onclick="filterMenu('all', this)" class="menu-tab px-4 py-2 rounded-full text-xs font-bold bg-orange-500 text-zinc-950">All Dishes</button>
+      <button onclick="filterMenu('mains', this)" class="menu-tab px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-white/10">Signature Mains</button>
+      <button onclick="filterMenu('sides', this)" class="menu-tab px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-white/10">Sides & Drinks</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menuGrid" class="grid sm:grid-cols-2 gap-5"></div>
+  </main>
+
+  <script>
+    const dishes = [
+      { id: 1, name: "Smoked Paneer Tikka Bowl", cat: "mains", price: 249, tag: "Bestseller • Veg", emoji: "🍛", desc: "Chargrilled cottage cheese over saffron jeera rice & mint chutney." },
+      { id: 2, name: "Truffle Smash Chicken Burger", cat: "mains", price: 299, tag: "Chef Special", emoji: "🍔", desc: "Double seared patty, aged cheddar, caramelized onions & brioche bun." },
+      { id: 3, name: "Peri-Peri Loaded Fries", cat: "sides", price: 149, tag: "Crispy • Veg", emoji: "🍟", desc: "Hand-cut fries tossed in house peri-peri dust with chipotle dip." },
+      { id: 4, name: "Filter Kaapi Cold Brew", cat: "sides", price: 169, tag: "18h Steeped", emoji: "🧋", desc: "Chikmagalur single-estate roast blended with organic jaggery cream." }
+    ];
+    let plate = [];
+    let activeCat = "all";
+
+    function filterMenu(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".menu-tab").forEach(b => b.className = "menu-tab px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-white/10");
+      btn.className = "menu-tab px-4 py-2 rounded-full text-xs font-bold bg-orange-500 text-zinc-950";
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const items = activeCat === "all" ? dishes : dishes.filter(d => d.cat === activeCat);
+      document.getElementById("menuGrid").innerHTML = items.map(d => `
+        <div class="bg-zinc-900/70 border border-white/10 rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20">${d.tag}</span>
+            <h3 class="font-bold text-base text-white">${d.emoji} ${d.name}</h3>
+            <p class="text-xs text-zinc-400">${d.desc}</p>
+            <p class="text-sm font-extrabold text-orange-400 pt-1">₹${d.price}</p>
+          </div>
+          <button onclick="addDish(${d.id})" class="bg-white hover:bg-orange-500 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+            + Add
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function addDish(id) {
+      const dish = dishes.find(d => d.id === id);
+      plate.push(dish);
+      document.getElementById("plateCount").textContent = plate.length;
+      const total = plate.reduce((s, i) => s + i.price, 0);
+      document.getElementById("plateTotal").textContent = total;
+    }
+
+    function placeFoodOrder() {
+      const box = document.getElementById("orderAlert");
+      box.classList.remove("hidden");
+      if (plate.length === 0) {
+        box.textContent = "Please add at least 1 dish to your plate first!";
+        return;
+      }
+      const total = plate.reduce((s, i) => s + i.price, 0);
+      box.innerHTML = `<strong>Kitchen Order Sent (Demo)!</strong> ${plate.length} items (Total: <strong>₹${total}</strong>) forwarded to restaurant WhatsApp & POS.`;
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>

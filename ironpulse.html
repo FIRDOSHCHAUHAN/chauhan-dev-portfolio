@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronPulse Fitness Studio — Gym & BMI Demo | CHAUHAN.DEV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <!-- Showcase Banner -->
+  <div class="bg-lime-400/10 border-b border-lime-400/20 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+    <a href="index.html" class="text-lime-400 font-semibold hover:underline">← Back to CHAUHAN.DEV</a>
+    <span class="text-zinc-400">Live Demo: <strong class="text-white">IronPulse Gym & Fitness Membership Funnel</strong></span>
+    <a href="index.html#contact" class="bg-lime-400 text-zinc-950 font-semibold px-3 py-1 rounded-md">Build Fitness Site</a>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-6 py-12 space-y-12">
+    <!-- Hero + Free Trial Pass -->
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-lime-400 bg-lime-400/10 border border-lime-400/20 px-3 py-1 rounded-full">
+          Strength • CrossFit • Recovery
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+          Train Smarter. Build Unstoppable <span class="text-lime-400">Strength.</span>
+        </h1>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          24/7 biometric access, certified strength coaches, and personalized nutrition tracking. Claim your free 3-day VIP trial pass below.
+        </p>
+      </div>
+
+      <!-- Free Pass Generator -->
+      <div class="bg-zinc-900 border border-white/10 rounded-3xl p-6 space-y-4">
+        <h2 class="text-lg font-bold">Claim Free 3-Day VIP Pass</h2>
+        <input id="memberName" type="text" placeholder="Enter Your Name" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-lime-400" />
+        <select id="goalSelect" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-lime-400">
+          <option value="Muscle Hypertrophy">Goal: Muscle Building & Strength</option>
+          <option value="Fat Loss & Conditioning">Goal: Fat Loss & HIIT</option>
+          <option value="Athletic Mobility">Goal: Mobility & Endurance</option>
+        </select>
+        <button onclick="generatePass()" class="w-full bg-lime-400 hover:bg-lime-300 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
+          Generate Instant Gym Pass →
+        </button>
+        <div id="passBox" class="hidden bg-lime-400/10 border border-lime-400/30 rounded-xl p-4 text-xs text-lime-300"></div>
+      </div>
+    </div>
+
+    <!-- Interactive BMI Calculator -->
+    <section class="bg-zinc-900/70 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5">
+      <div>
+        <h2 class="text-xl font-bold">Interactive BMI & Fitness Assessment</h2>
+        <p class="text-xs text-zinc-400">Enter height and weight to check instant body metrics.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label class="text-xs text-zinc-400">Weight (kg)</label>
+          <input id="weightKg" type="number" value="72" class="w-full mt-1 bg-zinc-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400">Height (cm)</label>
+          <input id="heightCm" type="number" value="175" class="w-full mt-1 bg-zinc-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <button onclick="calcBMI()" class="bg-white hover:bg-lime-400 text-zinc-950 font-bold py-2.5 px-4 rounded-xl text-sm transition">
+          Calculate BMI
+        </button>
+      </div>
+      <p id="bmiResult" class="text-sm font-bold text-lime-400">Your BMI: 23.5 (Healthy Athletic Range)</p>
+    </section>
+  </main>
+
+  <script>
+    function generatePass() {
+      const name = document.getElementById("memberName").value.trim() || "Athlete";
+      const goal = document.getElementById("goalSelect").value;
+      const code = "IP-" + Math.floor(1000 + Math.random() * 9000);
+      const box = document.getElementById("passBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `<strong>VIP Pass Active!</strong> Welcome <strong>${name}</strong> (${goal}). Show Pass Code <strong>${code}</strong> at reception for 3 days free access.`;
+    }
+
+    function calcBMI() {
+      const w = parseFloat(document.getElementById("weightKg").value);
+      const h = parseFloat(document.getElementById("heightCm").value) / 100;
+      if (!w || !h) return;
+      const bmi = (w / (h * h)).toFixed(1);
+      let status = "Healthy Range";
+      if (bmi < 18.5) status = "Underweight — Lean Bulk Recommended";
+      else if (bmi >= 25) status = "Overweight — HIIT + Strength Recommended";
+      document.getElementById("bmiResult").textContent = `Your BMI: ${bmi} (${status})`;
+    }
+  </script>
+</body>
+</html>
