@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARTFLOW LUXE — Premium D2C Store | CHAUHAN.DEV Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-amber-400 selection:text-zinc-950">
+
+  <!-- Top Portfolio Showcase Bar -->
+  <div class="bg-amber-400/10 border-b border-amber-400/20 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+    <a href="index.html" class="text-amber-400 font-semibold hover:underline">← Back to CHAUHAN.DEV</a>
+    <span class="text-zinc-400">Live E-Commerce Demo • Use code <strong class="text-white">CHAUHAN10</strong> for 10% off</span>
+    <a href="index.html#contact" class="bg-amber-400 text-zinc-950 font-semibold px-3 py-1 rounded-md hover:bg-amber-300 transition">Build Your Store</a>
+  </div>
+
+  <!-- Store Sticky Navbar -->
+  <header class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span class="font-extrabold text-lg tracking-widest">KARTFLOW<span class="text-amber-400">.</span></span>
+      </div>
+
+      <!-- Search Input -->
+      <div class="hidden sm:flex items-center bg-zinc-900 border border-white/10 rounded-full px-4 py-1.5 w-72 focus-within:border-amber-400/60 transition">
+        <span class="text-zinc-500 text-xs mr-2">🔍</span>
+        <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search watches, audio, bags..." class="bg-transparent text-xs text-white w-full focus:outline-none" />
+      </div>
+
+      <!-- Cart Trigger Button -->
+      <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-white text-zinc-950 hover:bg-amber-400 font-bold text-xs px-4 py-2.5 rounded-full transition shadow-lg">
+        <span>Bag</span>
+        <span id="cartBadge" class="bg-zinc-950 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Luxury Hero Banner -->
+  <section class="max-w-6xl mx-auto px-6 pt-10 pb-6">
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900 via-zinc-950 to-amber-950/30 p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="space-y-4 max-w-xl">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full">
+          2026 Flagship Collection
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Minimalist Gear Built for <span class="text-amber-400">Everyday Mastery.</span>
+        </h1>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Precision-crafted audio, smart wearables, and carry essentials. Free express shipping across India & 1-year instant replacement warranty.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#catalog" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs px-6 py-3 rounded-full transition">
+            Explore Collection ↓
+          </a>
+          <button onclick="quickAddFeatured()" class="bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-xs px-5 py-3 rounded-full transition">
+            + Quick Add Chrono Watch
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Showcase Box -->
+      <div class="w-full md:w-72 bg-zinc-900/90 border border-white/10 rounded-2xl p-5 space-y-3 shadow-2xl">
+        <div class="flex justify-between items-center text-[11px] text-zinc-400">
+          <span>EDITOR'S PICK</span>
+          <span class="text-emerald-400 font-semibold">● In Stock</span>
+        </div>
+        <div class="h-32 rounded-xl bg-gradient-to-tr from-amber-500/20 to-zinc-800 flex items-center justify-center text-5xl">
+          ⌚
+        </div>
+        <div>
+          <h3 class="font-bold text-base">Obsidian Chrono Pro</h3>
+          <p class="text-xs text-zinc-400">Sapphire Glass • AMOLED • 14-Day Battery</p>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-extrabold text-lg text-amber-400">₹4,999</span>
+          <span class="text-[11px] line-through text-zinc-500">₹6,499</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main id="catalog" class="max-w-6xl mx-auto px-6 py-10 space-y-8">
+    <!-- Category Filter Pills + Mobile Search -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setCategory('all', this)" class="cat-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-zinc-950 transition">All Products</button>
+        <button onclick="setCategory('audio', this)" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 transition">Audio</button>
+        <button onclick="setCategory('wearables', this)" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 transition">Wearables</button>
+        <button onclick="setCategory('carry', this)" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 transition">Everyday Carry</button>
+      </div>
+      <p id="resultCount" class="text-xs text-zinc-400">Showing 6 premium items</p>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-zinc-950 border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h2 class="font-extrabold text-lg">Your Shopping Bag</h2>
+        <p class="text-xs text-zinc-400">Free express shipping unlocked</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center">✕</button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="p-6 border-t border-white/10 bg-zinc-900/60 space-y-4">
+      <!-- Promo Code -->
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (try CHAUHAN10)" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-amber-400 uppercase" />
+        <button onclick="applyPromo()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Apply</button>
+      </div>
+      <p id="promoMsg" class="text-[11px] text-emerald-400 hidden"></p>
+
+      <!-- Totals -->
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-zinc-400">
+          <span>Subtotal</span>
+          <span id="subtotalText">₹0</span>
+        </div>
+        <div class="flex justify-between text-zinc-400">
+          <span>Discount</span>
+          <span id="discountText" class="text-emerald-400">-₹0</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-white/10">
+          <span>Total Payable</span>
+          <span id="totalText" class="text-amber-400">₹0</span>
+        </div>
+      </div>
+
+      <button onclick="checkoutOrder()" class="w-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold py-3.5 rounded-xl text-sm transition shadow-lg">
+        Complete Instant Checkout →
+      </button>
+      <div id="checkoutToast" class="hidden bg-emerald-500/15 border border-emerald-500/30 rounded-xl p-3.5 text-xs text-emerald-300"></div>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      { id: 1, name: "Obsidian Chrono Pro", category: "wearables", price: 4999, oldPrice: 6499, rating: "4.9", badge: "Bestseller", emoji: "⌚", desc: "AMOLED always-on display, titanium bezel & 14-day battery." },
+      { id: 2, name: "AeroBuds ANC Studio", category: "audio", price: 2799, oldPrice: 3999, rating: "4.8", badge: "45dB ANC", emoji: "🎧", desc: "Spatial lossless audio with dual-device multipoint pairing." },
+      { id: 3, name: "Nomad Tech Sling Bag", category: "carry", price: 1899, oldPrice: 2499, rating: "4.9", badge: "Waterproof", emoji: "🎒", desc: "Ballistic nylon weatherproof crossbody with magnetic buckle." },
+      { id: 4, name: "PulseRing Health Tracker", category: "wearables", price: 5499, oldPrice: 7299, rating: "4.7", badge: "New Drop", emoji: "💍", desc: "Ultra-light titanium smart ring for sleep & recovery tracking." },
+      { id: 5, name: "SonicBar Mini Speaker", category: "audio", price: 2299, oldPrice: 2999, rating: "4.8", badge: "IP67", emoji: "🔊", desc: "360-degree deep bass aluminum wireless speaker with 18h playtime." },
+      { id: 6, name: "MagVault Carbon Wallet", category: "carry", price: 1299, oldPrice: 1799, rating: "4.9", badge: "RFID Safe", emoji: "💳", desc: "Slim aerospace carbon-fiber cardholder with snap-on stand." }
+    ];
+
+    let activeCategory = "all";
+    let cart = [];
+    let discountPercent = 0;
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = "cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 transition";
+      });
+      btn.className = "cat-btn px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-zinc-950 transition";
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("resultCount").textContent = `Showing ${filtered.length} premium item${filtered.length === 1 ? "" : "s"}`;
+      document.getElementById("productGrid").innerHTML = filtered.map(p => `
+        <div class="bg-zinc-900/70 border border-white/10 hover:border-amber-400/40 rounded-3xl p-5 flex flex-col justify-between transition group">
+          <div>
+            <div class="h-44 rounded-2xl bg-gradient-to-br from-zinc-800/80 via-zinc-900 to-zinc-950 border border-white/5 p-4 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">${p.badge}</span>
+                <span class="text-xs text-zinc-300 font-semibold">★ ${p.rating}</span>
+              </div>
+              <div class="text-6xl text-center transform group-hover:scale-110 transition duration-300">${p.emoji}</div>
+              <div></div>
+            </div>
+
+            <div class="pt-4 space-y-1.5">
+              <h3 class="font-bold text-lg text-white">${p.name}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-4 border-t border-white/5 flex items-center justify-between">
+            <div>
+              <span class="text-lg font-extrabold text-white">₹${p.price.toLocaleString("en-IN")}</span>
+              <span class="text-xs line-through text-zinc-500 ml-1.5">₹${p.oldPrice.toLocaleString("en-IN")}</span>
+            </div>
+            <button onclick="addToCart(${p.id})" class="bg-white hover:bg-amber-400 text-zinc-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+              + Add to Bag
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const prod = products.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function quickAddFeatured() {
+      addToCart(1);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      msg.classList.remove("hidden");
+      if (code === "CHAUHAN10") {
+        discountPercent = 10;
+        msg.className = "text-[11px] text-emerald-400";
+        msg.textContent = "✓ Code CHAUHAN10 applied! 10% instant discount unlocked.";
+      } else {
+        discountPercent = 0;
+        msg.className = "text-[11px] text-rose-400";
+        msg.textContent = "Invalid code. Try CHAUHAN10 for 10% off.";
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartBadge").textContent = totalItems;
+
+      const list = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="text-center py-16 text-zinc-500 text-sm">Your shopping bag is empty.<br><span class="text-xs">Add items from the catalog to test checkout.</span></div>`;
+      } else {
+        list.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 bg-zinc-900 border border-white/10 rounded-2xl p-3.5">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl bg-zinc-950 p-2.5 rounded-xl border border-white/5">${item.emoji}</span>
+              <div>
+                <p class="text-sm font-bold text-white">${item.name}</p>
+                <p class="text-xs text-amber-400 font-semibold">₹${(item.price * item.qty).toLocaleString("en-IN")}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 bg-zinc-950 border border-white/10 rounded-lg px-2 py-1">
+              <button onclick="updateQty(${item.id}, -1)" class="text-zinc-400 hover:text-white font-bold px-1">−</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="text-zinc-400 hover:text-white font-bold px-1">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discount = Math.round((subtotal * discountPercent) / 100);
+      const total = subtotal - discount;
+
+      document.getElementById("subtotalText").textContent = "₹" + subtotal.toLocaleString("en-IN");
+      document.getElementById("discountText").textContent = "-₹" + discount.toLocaleString("en-IN");
+      document.getElementById("totalText").textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function checkoutOrder() {
+      const toast = document.getElementById("checkoutToast");
+      toast.classList.remove("hidden");
+      if (cart.length === 0) {
+        toast.className = "bg-rose-500/15 border border-rose-500/30 rounded-xl p-3.5 text-xs text-rose-300";
+        toast.textContent = "Please add at least 1 product to your bag first.";
+        return;
+      }
+      const total = document.getElementById("totalText").textContent;
+      toast.className = "bg-emerald-500/15 border border-emerald-500/30 rounded-xl p-3.5 text-xs text-emerald-300";
+      toast.innerHTML = `<strong>Order Placed (Demo)!</strong> Payment of <strong>${total}</strong> simulated. Ready for Razorpay / Stripe / WhatsApp Checkout integration.`;
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
