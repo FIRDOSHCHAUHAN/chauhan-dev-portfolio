@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAUHAN.DEV — Full-Stack & Frontend Developer</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            dark: '#09090B',
+            surface: '#121216',
+            accent: '#38BDF8',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark text-zinc-100 antialiased selection:bg-accent selection:text-zinc-950">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 w-full z-50 border-b border-white/10 bg-dark/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="font-display text-xl font-bold tracking-tight text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+        CHAUHAN<span class="text-zinc-400 font-normal">.DEV</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#work" class="hover:text-white transition">Selected Work</a>
+        <a href="#process" class="hover:text-white transition">Process</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      </nav>
+
+      <a href="#contact" class="bg-white text-zinc-950 hover:bg-accent font-semibold text-sm px-5 py-2.5 rounded-full transition">
+        Start a Project
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-36 pb-24 px-6 overflow-hidden">
+    <div class="glow-orb"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-medium text-accent">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Available for Freelance & Contract Projects</span>
+      </div>
+
+      <h1 class="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.08] text-white">
+        I build fast, high-converting <br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent via-sky-300 to-indigo-400">
+          websites & web apps.
+        </span>
+      </h1>
+
+      <p class="text-zinc-400 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+        Helping startups, founders, and local businesses turn visitors into paying customers with clean code and modern UI.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <a href="#contact" class="bg-accent hover:bg-sky-300 text-zinc-950 font-bold px-8 py-4 rounded-full transition flex items-center gap-2">
+          Book Free Discovery Call
+          <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+        </a>
+        <a href="#work" class="border border-white/15 hover:border-white/30 bg-white/5 text-white font-medium px-8 py-4 rounded-full transition">
+          View My Work
+        </a>
+      </div>
+    </div>
+    <!-- Live Daily-Incrementing Trust Counter -->
+      <div class="pt-8 grid grid-cols-3 gap-4 max-w-2xl mx-auto border-t border-white/10">
+        <div>
+          <p class="font-display text-2xl sm:text-4xl font-bold text-white">
+            <span id="liveWebsitesCount">10,000</span><span class="text-accent">+</span>
+          </p>
+          <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Websites & Pages Delivered</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-4xl font-bold text-white">99.4<span class="text-emerald-400">%</span></p>
+          <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Client Satisfaction</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-4xl font-bold text-white">48<span class="text-accent">h</span></p>
+          <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">First Preview Turnaround</p>
+        </div>
+      </div>
+  </section>
+
+  <!-- Tech Stack Strip -->
+  <section class="py-10 px-6 border-t border-white/5 bg-surface/40">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <span class="text-xs uppercase tracking-widest text-zinc-500 font-semibold mr-2">Core Stack:</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">HTML5 & CSS3</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Tailwind CSS</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">JavaScript (ES6+)</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-accent">Python & Django</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">REST APIs & Auth</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-200">Responsive UI/UX</span>
+    </div>
+  </section>
+
+  <!-- Services Bento Grid -->
+  <section id="services" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-14">
+        <p class="text-accent text-sm font-semibold uppercase tracking-wider">What I Do</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Tailored Web Solutions</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card p-8 rounded-3xl space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+            <i data-lucide="layout" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">Landing Pages</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            High-converting, mobile-first landing pages engineered to maximize leads and sales for your product or service.
+          </p>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <i data-lucide="code-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">Full-Stack Web Apps</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Custom dashboards, booking systems, and scalable web applications built with Python, Django, and modern JS.
+          </p>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">UI Redesign & Speed</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Transforming outdated, slow websites into sleek, ultra-fast digital experiences that rank better on Google.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work Section -->
+  <section id="work" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+        <div>
+          <p class="text-accent text-sm font-semibold uppercase tracking-wider">Portfolio</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Selected Work</h2>
+        </div>
+        <p class="text-zinc-400 text-sm max-w-md">
+          Full-stack web applications and responsive interfaces engineered for performance and real-world business impact.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Project 1: Django Full-Stack -->
+        <div class="glass-card rounded-3xl overflow-hidden group flex flex-col justify-between">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-sky-500/20 via-zinc-900 to-indigo-500/20 p-5 flex items-end">
+              <div class="w-full h-36 bg-zinc-950/90 border border-white/10 rounded-t-xl p-4 shadow-xl transform group-hover:translate-y-1 transition">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-2 h-2 rounded-full bg-red-500/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-yellow-500/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-green-500/70"></span>
+                </div>
+                <p class="font-display text-base font-bold text-white">WorkBridge Marketplace</p>
+                <p class="text-[11px] text-zinc-400 mt-1">Auth • Bidding System • Admin Panel</p>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-white">Freelance Marketplace</h3>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-accent">Full-Stack</span>
+              </div>
+              <p class="text-zinc-400 text-xs leading-relaxed">
+                Complete client-freelancer platform with user authentication, project posting, proposal workflows, and role-based dashboards.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 text-xs font-medium text-accent">
+            Python • Django • SQLite/PostgreSQL
+          </div>
+        </div>
+
+        <!-- Project 2: Interactive Web App -->
+        <div class="glass-card rounded-3xl overflow-hidden group flex flex-col justify-between">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-purple-500/20 via-zinc-900 to-pink-500/20 p-5 flex items-end">
+              <div class="w-full h-36 bg-zinc-950/90 border border-white/10 rounded-t-xl p-4 shadow-xl transform group-hover:translate-y-1 transition">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-2 h-2 rounded-full bg-red-500/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-yellow-500/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-green-500/70"></span>
+                </div>
+                <p class="font-display text-base font-bold text-white">PulseLive Interactive UI</p>
+                <p class="text-[11px] text-zinc-400 mt-1">Real-Time State • Mobile-First UI</p>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-white">Real-Time Web Platform</h3>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300">Web App</span>
+              </div>
+              <p class="text-zinc-400 text-xs leading-relaxed">
+                High-speed multi-view web application featuring instant state updates, responsive navigation, and sleek dark-mode UX.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 text-xs font-medium text-purple-300">
+            JavaScript • Tailwind • REST API
+          </div>
+        </div>
+
+        <!-- Project 3: Local Business High-Converting Site -->
+        <div class="glass-card rounded-3xl overflow-hidden group flex flex-col justify-between">
+          <div>
+            <div class="h-48 bg-gradient-to-br from-emerald-500/20 via-zinc-900 to-teal-500/20 p-5 flex items-end">
+              <div class="w-full h-36 bg-zinc-950/90 border border-white/10 rounded-t-xl p-4 shadow-xl transform group-hover:translate-y-1 transition">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="w-2 h-2 rounded-full bg-red-500/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-yellow-500/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-green-500/70"></span>
+                </div>
+                <p class="font-display text-base font-bold text-white">Aura Clinic & Wellness</p>
+                <p class="text-[11px] text-zinc-400 mt-1">SEO Ready • 1-Click WhatsApp Booking</p>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-white">Business Conversion Site</h3>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">Landing Page</span>
+              </div>
+              <p class="text-zinc-400 text-xs leading-relaxed">
+                Modern business website built to convert local search traffic into instant appointments via automated WhatsApp flows.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2 text-xs font-medium text-emerald-400">
+            HTML5 • Tailwind CSS • JS
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Process -->
+  <section id="process" class="py-24 px-6 border-t border-white/5 bg-surface/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-14">
+        <p class="text-accent text-sm font-semibold uppercase tracking-wider">How It Works</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">From Idea to Live in 4 Days</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="space-y-3">
+          <span class="font-display text-4xl font-bold text-white/15">01</span>
+          <h3 class="font-display text-xl font-bold text-white">Discovery & Wireframe</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">We lock your goals, target audience, and page structure in a quick 15-minute call.</p>
+        </div>
+        <div class="space-y-3">
+          <span class="font-display text-4xl font-bold text-white/15">02</span>
+          <h3 class="font-display text-xl font-bold text-white">Design & Development</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">I build a fast, responsive, modern interface with daily progress previews.</p>
+        </div>
+        <div class="space-y-3">
+          <span class="font-display text-4xl font-bold text-white/15">03</span>
+          <h3 class="font-display text-xl font-bold text-white">Launch & Handover</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">Final testing, domain connection, SEO basics, and full code handover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Pricing Packages Section -->
+  <section id="pricing" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+          🎉 Limited-Time Launch Offer — Flat 40%–50% Off
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Pocket-Friendly, Fixed Packages</h2>
+        <p class="text-zinc-400 text-sm">No hidden charges. Just ₹999 advance to start, balance after you approve the design.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        <!-- Starter Plan -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Starter</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">50% OFF</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Landing Page</h3>
+            <div class="pt-2 flex items-baseline gap-2.5">
+              <span class="font-display text-4xl font-bold text-white">₹2,499</span>
+              <span class="text-zinc-500 text-base line-through">₹4,999</span>
+              <span class="text-zinc-500 text-xs">/ one-time</span>
+            </div>
+            <p class="text-zinc-400 text-xs leading-relaxed">Best for local shops, clinics, gyms, coaches, and personal brands.</p>
+            <ul class="space-y-3 pt-4 border-t border-white/10 text-xs text-zinc-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> High-Converting 1-Page Design</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Mobile & Tablet Responsive</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Direct WhatsApp / Lead Form</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> 2–3 Day Express Delivery</li>
+            </ul>
+          </div>
+          <a href="#contact" onclick="selectPlan('Landing Page (₹2,499 Offer)')" class="mt-8 block text-center py-3.5 rounded-xl border border-white/15 hover:border-accent hover:text-accent text-white text-sm font-semibold transition">
+            Claim ₹2,499 Offer
+          </a>
+        </div>
+
+        <!-- Growth Plan -->
+        <div class="glass-card p-8 rounded-3xl border-accent/50 bg-accent/[0.03] relative flex flex-col justify-between">
+          <div class="absolute -top-3.5 right-6 bg-accent text-zinc-950 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+            Most Popular • Save ₹4,000
+          </div>
+          <div class="space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-accent">Growth</span>
+            <h3 class="font-display text-2xl font-bold text-white">Business Website</h3>
+            <div class="pt-2 flex items-baseline gap-2.5">
+              <span class="font-display text-4xl font-bold text-white">₹5,999</span>
+              <span class="text-zinc-500 text-base line-through">₹9,999</span>
+              <span class="text-zinc-500 text-xs">/ one-time</span>
+            </div>
+            <p class="text-zinc-400 text-xs leading-relaxed">Complete multi-page brand presence built to rank on Google and convert.</p>
+            <ul class="space-y-3 pt-4 border-t border-white/10 text-xs text-zinc-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Up to 5 Custom Pages</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> On-Page SEO & Speed Optimization</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Google Maps & Booking Integration</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Free Hosting Setup + 15 Days Support</li>
+            </ul>
+          </div>
+          <a href="#contact" onclick="selectPlan('Business Website (₹5,999 Offer)')" class="mt-8 block text-center py-3.5 rounded-xl bg-accent hover:bg-sky-300 text-zinc-950 text-sm font-bold transition">
+            Claim ₹5,999 Offer
+          </a>
+        </div>
+
+        <!-- Custom Web App Plan -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Scale</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300">STARTUP DEAL</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Full-Stack Web App</h3>
+            <div class="pt-2 flex items-baseline gap-2.5">
+              <span class="font-display text-4xl font-bold text-white">₹11,999</span>
+              <span class="text-zinc-500 text-base line-through">₹18,000</span>
+              <span class="text-zinc-500 text-xs">/ onwards</span>
+            </div>
+            <p class="text-zinc-400 text-xs leading-relaxed">For startups needing dashboards, user login, databases, and APIs.</p>
+            <ul class="space-y-3 pt-4 border-t border-white/10 text-xs text-zinc-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Python / Django Backend + Database</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> User Login, Admin Panel & APIs</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Payment / Razorpay Integration</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> 30 Days Priority Maintenance</li>
+            </ul>
+          </div>
+          <a href="#contact" onclick="selectPlan('Web App / Dashboard')" class="mt-8 block text-center py-3.5 rounded-xl border border-white/15 hover:border-accent hover:text-accent text-white text-sm font-semibold transition">
+            Discuss Custom App
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Trust, Zero-Risk Guarantee & Founder Section -->
+  <section id="trust" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto space-y-12">
+      <!-- Zero-Risk Guarantee Banner -->
+      <div class="glass-card p-8 sm:p-10 rounded-3xl border-emerald-500/30 bg-emerald-500/[0.03] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Zero-Risk Client Guarantee</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Approve your homepage preview before paying the full amount.
+          </h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Start with just ₹999 token booking. I share a live staging link within 48 hours—if you don't love the direction, get a 100% refund with zero questions asked.
+          </p>
+        </div>
+        <a href="#contact" class="shrink-0 bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-bold text-sm px-6 py-4 rounded-xl transition flex items-center gap-2">
+          Start Risk-Free
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Founder Credibility & Direct Proof Grid -->
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="glass-card p-8 rounded-3xl space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center font-display text-xl font-bold text-accent">
+              CD
+            </div>
+            <div>
+              <h4 class="font-display text-lg font-bold text-white">Built Directly by the Developer</h4>
+              <p class="text-xs text-zinc-400">Computer Science Engineer • Full-Stack & UI Specialist</p>
+            </div>
+          </div>
+          <p class="text-zinc-300 text-sm leading-relaxed">
+            Unlike agencies that outsource your project to juniors, you work directly with me from wireframe to deployment. Daily WhatsApp progress videos, clean maintainable code, and direct phone support.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
+            <a href="https://github.com/pocom2pro16000-spec" target="_blank" class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 flex items-center gap-2 transition">
+              <i data-lucide="github" class="w-4 h-4 text-accent"></i>
+              GitHub Profile
+            </a>
+            <span class="px-3.5 py-2 rounded-lg bg-white/5 border border-white/10 text-zinc-300 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+              Replies in &lt; 1 Hour
+            </span>
+          </div>
+        </div>
+
+        <!-- Client / Beta Partner Feedback -->
+        <div class="space-y-4">
+          <div class="glass-card p-6 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1 text-amber-400 text-xs">★★★★★</div>
+              <span class="text-[11px] text-zinc-500">Local Business Client</span>
+            </div>
+            <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+              "Delivered our clinic booking landing page in 3 days. Patients now message directly on WhatsApp with their preferred slot—super clean work and fast communication."
+            </p>
+            <p class="text-xs font-semibold text-white">— Dr. R. Verma, Wellness Clinic</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1 text-amber-400 text-xs">★★★★★</div>
+              <span class="text-[11px] text-zinc-500">Web App Collaboration</span>
+            </div>
+            <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+              "Strong hold on both frontend UI and Python/Django backend logic. Built our dashboard workflow cleanly and helped deploy it live without any hassle."
+            </p>
+            <p class="text-xs font-semibold text-white">— Siddharth K., Startup Founder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section class="py-24 px-6 border-t border-white/5 bg-surface/40">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <p class="text-accent text-sm font-semibold uppercase tracking-wider">FAQ</p>
+        <h2 class="font-display text-3xl font-bold text-white mt-2">Common Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="glass-card rounded-2xl p-6 group cursor-pointer">
+          <summary class="font-display font-semibold text-white flex items-center justify-between list-none">
+            <span>How fast can you deliver my website?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition"></i>
+          </summary>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed">
+            Landing pages are delivered within 3–4 days. Multi-page business websites take 5–7 days depending on content readiness.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-6 group cursor-pointer">
+          <summary class="font-display font-semibold text-white flex items-center justify-between list-none">
+            <span>Do you help with domain and hosting setup?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition"></i>
+          </summary>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed">
+            Yes! I handle complete deployment, SSL security, and custom domain connection so your site goes live without any technical hassle.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-6 group cursor-pointer">
+          <summary class="font-display font-semibold text-white flex items-center justify-between list-none">
+            <span>What if I need changes after the site is built?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-zinc-400 group-open:rotate-180 transition"></i>
+          </summary>
+          <p class="text-zinc-400 text-sm mt-3 leading-relaxed">
+            Every package includes 2 rounds of free revisions during development plus post-launch support for text or image updates.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 px-6 border-t border-white/5">
+    <div class="max-w-3xl mx-auto glass-card p-8 sm:p-12 rounded-3xl">
+      <div class="text-center space-y-3 mb-10">
+        <p class="text-accent text-sm font-semibold uppercase tracking-wider">Let's Build</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ready to launch your site?</h2>
+        <p class="text-zinc-400 text-sm">Fill out the details below and it will open directly in WhatsApp with your project brief.</p>
+      </div>
+
+      <form id="projectForm" class="space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-2">Your Name</label>
+            <input type="text" id="clientName" required placeholder="Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white text-sm focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-2">Project Type</label>
+            <select id="projectType" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white text-sm focus:outline-none focus:border-accent">
+              <option value="Landing Page">Landing Page</option>
+              <option value="Business Website">Business Website</option>
+              <option value="Web App / Dashboard">Web App / Dashboard</option>
+              <option value="Website Redesign">Website Redesign</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-2">Project Details</label>
+          <textarea id="projectDetails" rows="4" required placeholder="Tell me briefly about your business or website idea..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white text-sm focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-accent hover:bg-sky-300 text-zinc-950 font-bold py-4 rounded-xl transition flex items-center justify-center gap-2">
+          Send Brief on WhatsApp
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-white/5 text-center text-xs text-zinc-500">
+    © 2026 CHAUHAN.DEV — Built with clean code & precision.
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button id="floatingWhatsappBtn" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-3.5 rounded-full shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="text-sm hidden sm:inline">Chat on WhatsApp</span>
+  </button>
+  <script src="script.js"></script>
+</body>
+</html>
