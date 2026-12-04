@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseLive Interactive UI — Demo | CHAUHAN.DEV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+  <!-- Showcase Banner -->
+  <div class="bg-purple-500/10 border-b border-purple-500/20 px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+    <a href="index.html" class="text-purple-300 font-semibold hover:underline">← Back to CHAUHAN.DEV</a>
+    <span class="text-zinc-400">Interactive Demo: <strong class="text-white">PulseLive Real-Time Web Platform</strong></span>
+    <a href="index.html#contact" class="bg-purple-400 text-zinc-950 font-semibold px-3 py-1 rounded-md">Build Similar App</a>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-6 py-10 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live Telemetry Stream
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold mt-2">PulseLive Operations Hub</h1>
+      </div>
+      <div class="flex gap-2 bg-zinc-900 p-1 rounded-xl border border-white/10 text-xs">
+        <button onclick="filterFeed('all')" class="tab-btn px-3 py-1.5 rounded-lg bg-purple-500 text-white font-semibold">All Streams</button>
+        <button onclick="filterFeed('api')" class="tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white">API Nodes</button>
+        <button onclick="filterFeed('orders')" class="tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white">Live Events</button>
+      </div>
+    </div>
+
+    <!-- Real-Time Metrics -->
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+        <p class="text-xs text-zinc-400">Active Sessions</p>
+        <p id="liveUsers" class="text-3xl font-bold text-white mt-1">1,428</p>
+        <p class="text-[11px] text-emerald-400 mt-1">↑ Updating every 2.5s</p>
+      </div>
+      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+        <p class="text-xs text-zinc-400">API Response Latency</p>
+        <p id="latency" class="text-3xl font-bold text-purple-300 mt-1">24 ms</p>
+        <p class="text-[11px] text-zinc-400 mt-1">Edge Cached • 99.98% Uptime</p>
+      </div>
+      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+        <p class="text-xs text-zinc-400">Events Processed</p>
+        <p id="eventsCount" class="text-3xl font-bold text-pink-300 mt-1">84,910</p>
+        <p class="text-[11px] text-zinc-400 mt-1">Zero packet drop</p>
+      </div>
+    </div>
+
+    <!-- Live Event Stream -->
+    <div class="bg-zinc-900/70 border border-white/10 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg">Live State Activity Feed</h2>
+        <button onclick="triggerEvent()" class="text-xs bg-purple-500 hover:bg-purple-400 text-white font-semibold px-3 py-1.5 rounded-lg transition">+ Simulate Live Event</button>
+      </div>
+      <div id="feedContainer" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentFilter = "all";
+    let events = [
+      { type: "orders", title: "New Checkout Completed — Mumbai Node", meta: "₹4,999 • 18ms state sync", time: "Just now" },
+      { type: "api", title: "REST Webhook Verified — Payment Gateway", meta: "HTTP 200 OK • Signature Valid", time: "12s ago" },
+      { type: "orders", title: "User Session Upgraded to Pro Tier", meta: "Instant UI State Transition", time: "34s ago" },
+      { type: "api", title: "Database Read Replica Synced", meta: "Asia-South1 Cluster • 11ms", time: "1m ago" }
+    ];
+
+    function renderFeed() {
+      const filtered = currentFilter === "all" ? events : events.filter(e => e.type === currentFilter);
+      document.getElementById("feedContainer").innerHTML = filtered.map(item => `
+        <div class="flex items-center justify-between bg-zinc-950/90 border border-white/5 rounded-xl p-4">
+          <div>
+            <p class="text-sm font-semibold text-white">${item.title}</p>
+            <p class="text-xs text-zinc-400 mt-0.5">${item.meta}</p>
+          </div>
+          <span class="text-[11px] text-purple-300 bg-purple-500/10 px-2.5 py-1 rounded-md">${item.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function filterFeed(type) {
+      currentFilter = type;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.className = "tab-btn px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white";
+      });
+      event.target.className = "tab-btn px-3 py-1.5 rounded-lg bg-purple-500 text-white font-semibold";
+      renderFeed();
+    }
+
+    function triggerEvent() {
+      events.unshift({
+        type: "orders",
+        title: "Instant User Action Triggered — Real-Time Sync",
+        meta: "State updated without page reload • 14ms",
+        time: "Just now"
+      });
+      const countEl = document.getElementById("eventsCount");
+      countEl.textContent = (parseInt(countEl.textContent.replace(/,/g, "")) + 1).toLocaleString();
+      renderFeed();
+    }
+
+    setInterval(() => {
+      const base = 1420 + Math.floor(Math.random() * 25);
+      const lat = 19 + Math.floor(Math.random() * 11);
+      document.getElementById("liveUsers").textContent = base.toLocaleString();
+      document.getElementById("latency").textContent = lat + " ms";
+    }, 2500);
+
+    renderFeed();
+  </script>
+</body>
+</html>
